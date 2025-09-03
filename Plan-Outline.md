@@ -1,63 +1,63 @@
 # Stack overview
 ## Languages
 
-Python 3.11+ for the authoritative peer and CLI.
+- Python 3.11+ for the authoritative peer and CLI.
 
-Node.js 18+ (plain JavaScript) for a thin peer and future UI bridge.
+- Node.js 18+ (plain JavaScript) for a thin peer and future UI bridge.
 
 ## Networking
 
-WebSockets for all peer links
+- WebSockets for all peer links
 
-Python: websockets
+- Python: websockets
 
-Node: ws
+- Node: ws
 
 ## Cryptography
 
-Identity and signatures: RSA-3072 with PSS over SHA-256
+- Identity and signatures: RSA-3072 with PSS over SHA-256
 
-Python: cryptography
+- Python: cryptography
 
-Node: built-in crypto
+- Node: built-in crypto
 
-Payload encryption: AES-256-GCM
+- Payload encryption: AES-256-GCM
 
-Hybrid key wrap: RSA-OAEP(SHA-256) to wrap the AES key
+- Hybrid key wrap: RSA-OAEP(SHA-256) to wrap the AES key
 
 ## Data format and validation
 
-One UTF-8 JSON object per WebSocket frame
+- One UTF-8 JSON object per WebSocket frame
 
-JSON Schema validation on receive
+- JSON Schema validation on receive
 
-Python: jsonschema
+- Python: jsonschema
 
-Node: ajv
+- Node: ajv
 
-Protocol doc and schema files under proto/
+- Protocol doc and schema files under proto/
 
 ## Overlay and routing
 
-Fully peer-to-peer overlay
+- Fully peer-to-peer overlay
 
-Neighbour set of inbound and outbound WebSocket connections
+- Neighbour set of inbound and outbound WebSocket connections
 
-Gossip for membership, de-dup for broadcast, soft routing hints for private messages
+- Gossip for membership, de-dup for broadcast, soft routing hints for private messages
 
 ## Utilities
 
-Key generator, bootstrap peers list, simple CLI and demo script
+- Key generator, bootstrap peers list, simple CLI and demo script
 
 # Meeting our Requirements
 
-WebSockets: yes. Every node both listens and dials over WebSockets. There is no central server.
+- WebSockets: yes. Every node both listens and dials over WebSockets. There is no central server.
 
-RSA with AES encryption: yes. We sign headers with RSA-PSS and encrypt bodies with AES-GCM, and we wrap the AES key with RSA-OAEP.
+- RSA with AES encryption: yes. We sign headers with RSA-PSS and encrypt bodies with AES-GCM, and we wrap the AES key with RSA-OAEP.
 
-Peer to Peer (your “People to People”): yes. Each node is a peer. Messages are forwarded across an overlay and the system keeps working if nodes fail.
+- Peer to Peer (your “People to People”): yes. Each node is a peer. Messages are forwarded across an overlay and the system keeps working if nodes fail.
 
-JSON SOCP: yes. We use a simple JSON envelope called SOCP v1.0, with a JSON Schema to keep everyone consistent.
+- JSON SOCP: yes. We use a simple JSON envelope called SOCP v1.0, with a JSON Schema to keep everyone consistent.
 
 # Why we want to use nodes
 ### Why “nodes” in the overlay
