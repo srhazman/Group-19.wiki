@@ -49,7 +49,7 @@ Gossip for membership, de-dup for broadcast, soft routing hints for private mess
 
 Key generator, bootstrap peers list, simple CLI and demo script
 
-# Meeting our Requirements:
+# Meeting our Requirements
 
 WebSockets: yes. Every node both listens and dials over WebSockets. There is no central server.
 
